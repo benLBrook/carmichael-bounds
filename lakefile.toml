@@ -1,0 +1,21 @@
+name = "carmichael_bounds"
+version = "0.1.0"
+description = "Notes on refining the bounds in Larsen's Bertrand's Postulate for Carmichael Numbers, with Lean 4 checks"
+keywords = ["math", "number-theory", "carmichael-numbers"]
+license = "Apache-2.0"
+defaultTargets = ["CarmichaelBounds"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # not a Mathlib contribution: no copyright header
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "CarmichaelBounds"
