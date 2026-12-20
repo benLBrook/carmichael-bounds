@@ -13,7 +13,7 @@ Notation: $L_2(x)=\log\log x$ and $L_3(x)=\log\log\log x$.
 
 ## 1. Larsen's theorem
 
-**Theorem 1 (Larsen).** For every $\delta>0$ and every $x\ge x_0(\delta)$ there are at least
+**Theorem 1 (Larsen).** For every $\delta\gt 0$ and every $x\ge x_0(\delta)$ there are at least
 
 ```math
 \exp\!\Big(\frac{\log x}{(\log\log x)^{2+\delta}}\Big)
@@ -24,10 +24,10 @@ Carmichael numbers in $\big[x,\ x+\dfrac{x}{(\log x)^{1/(2+\delta)}}\big]$.
 ## 2. The proposed refinement
 
 Let $E,\gamma$ be the Alford–Granville–Pomerance/Erdős constants of §3 (a proportion $\gamma$ of the
-primes $p\le x$ have $P^+(p-1)\le x^{1-E}$), with $\eta=\gamma/2$. Let $C>0$ be the constant of
+primes $p\le x$ have $P^+(p-1)\le x^{1-E}$), with $\eta=\gamma/2$. Let $C\gt 0$ be the constant of
 Theorem 2 (Bombieri–Vinogradov with one exceptional modulus), and put $K=\max(1,64/C^2)$.
 
-**Theorem 1\* (proposed).** Fix $\kappa$ with $1-E<\kappa<1$ and put $c=\eta^2/(48K)$. Then for all
+**Theorem 1\* (proposed).** Fix $\kappa$ with $1-E\lt \kappa\lt 1$ and put $c=\eta^2/(48K)$. Then for all
 sufficiently large $x$ there are at least
 
 ```math
@@ -40,7 +40,7 @@ Carmichael numbers in
 \Big[x,\;x+\frac{x\,\exp\big((\log\log x)^{\kappa}\big)}{\sqrt{\log x}}\Big].
 ```
 
-If correct, this is stronger than Theorem 1 for every $\delta>0$, in both respects:
+If correct, this is stronger than Theorem 1 for every $\delta\gt 0$, in both respects:
 
 * **Interval.** The new length is $x/(\log x)^{1/2-\varepsilon(x)}$ with
   $\varepsilon(x)=(\log\log x)^{\kappa-1}\to0$. Larsen's is $x/(\log x)^{1/2-\delta/(4+2\delta)}$ for a
@@ -48,9 +48,9 @@ If correct, this is stronger than Theorem 1 for every $\delta>0$, in both respec
 * **Count.** The exponent would go from $\log x/L_2^{2+\delta}$ to $c\log x/(L_2L_3)^2$. The ratio
   of the exponents, $c L_2^{\delta}/L_3^{2}$, tends to $\infty$.
 
-Both statements, and "Theorem 1\* ⟹ Theorem 1 for every $\delta>0$", are proved in Lean
+Both statements, and "Theorem 1\* ⟹ Theorem 1 for every $\delta\gt 0$", are proved in Lean
 (`interval_ratio_tendsto_zero`, `count_ratio_tendsto_top`, `larsen_theorem1_of_improved`).
-Baker–Harman's value $1-E=0.2961$ makes any $\kappa>0.2961$ admissible, for example $\kappa=0.3$.
+Baker–Harman's value $1-E=0.2961$ makes any $\kappa\gt 0.2961$ admissible, for example $\kappa=0.3$.
 
 ## 3. Where the parameters leave room
 
@@ -76,15 +76,15 @@ need polylogarithmic slack, plus a factor $\lambda(L)$.
 ### 4.1 Theorem 3′: a weaker modulus condition
 
 > **Theorem 3′.** Theorem 3 holds with condition 3 replaced by
-> **3′:** $\log d_+\le\frac C2\sqrt{\log x}$, and with "$x$ sufficiently large in terms of $m$"
+> **3′:** $\log d_+\le\frac C2\sqrt{\log x}$, and with $x$ sufficiently large in terms of $m$ alone
 > (no $\epsilon$).
 
 *Proof sketch.* As far as we can see, condition 3 is used only once, in the display on p. 7:
 $\frac{2d_+x}{e^{C\sqrt{\log(2d_+x)}}}\le\frac{2x}{e^{C\sqrt{\log x}-(\log x)^{1/(2+\epsilon)}}}$.
 Under 3′ the same quantity is at most $2x e^{-\frac C2\sqrt{\log x}}$ (Lean: `error_term_le`), and
-this is $\ll x/(\log x)^{100N^2+1}$ (`error_term_small`). Condition 3′ also gives
-$d_+\le x^{1/9}$ (so $dx^{1/3}\le(2d_+x)^{2/5}$) and $\log(dx)\sim\log x$ (used in the lower bound for
-$\Pi(x)$) for large $x$. Finally, Larsen's condition 3 implies 3′ once $x$ is large
+this is $\ll x/(\log x)^{100N^2+1}$ (`error_term_small`). For large $x$, condition 3′ also gives
+$d_+\le x^{1/9}$ (so $dx^{1/3}\le(2d_+x)^{2/5}$) and $\log(dx)\sim\log x$; the latter is used in the
+lower bound for $\Pi(x)$. Finally, Larsen's condition 3 implies 3′ once $x$ is large
 (`paper_condition_implies_new`), so Theorem 3′ contains Theorem 3. $\square$
 
 With $\log d_+=2\log L^{\ast}\le4y$, condition 3′ holds for $x=\Upsilon=\lceil e^{Ky^2}\rceil$ as soon as
@@ -116,25 +116,25 @@ step of this note that most needs checking.
 | 3′ | $\log d_+\le4y\le\frac C2\sqrt{\log\Upsilon}$ | Theorem 3′ applied with $x=\Upsilon$, $d_+=(L^{\ast})^2$ (p. 10) | `upsilon_admissible` |
 | C7 | $VW\le Y/y$ | Lemma 4 needs $VW\ll n=Y$ | `eventually_VW_le` |
 | C4 | $W/V=(2Ky^2)^{-(M+5)}\le(\log Y)^{-(M+5)}$, so Lemma 4 gives $\lvert U_j\rvert\le\binom M2 O\big(8Y/(\log Y)^{M+1}\big)=o\big(Y/(\log Y)^M\big)$ | size of $U_j$ (p. 13) | `W_div_V`, `lemma4_bound`, `eventually_log_2WlogY_le` |
-| C8 | $e^{u}\cdot4(M+1)(2Ky^2)^M\le e^{2\log2\cdot u}$, so $\lvert\mathbf Q\rvert>e^{u}$ | pigeonhole (p. 14) | `eventually_pigeonhole` |
-| C9 | $Q_{N_+}>Z_+^2$, $Q_{N_-}<Z_-^2$, and steps $<2\log Y$ | choice of $n$ (p. 23) | `eventually_sizes` |
+| C8 | $e^{u}\cdot4(M+1)(2Ky^2)^M\le e^{2\log2\cdot u}$, so $\lvert\mathbf Q\rvert\gt e^{u}$ | pigeonhole (p. 14) | `eventually_pigeonhole` |
+| C9 | $Q_{N_+}\gt Z_+^2$, $Q_{N_-}\lt Z_-^2$, and steps $\lt 2\log Y$ | choice of $n$ (p. 23) | `eventually_sizes` |
 | — | $Z_-(y+1)\le Z_+(y)$ | covering all large $z$ (p. 26) | `eventually_overlap` |
-| C10 | $N>(\log q_0)^5$, $N>(\lambda(L)\log\varphi(L))^5$, $\lvert B\rvert\le\sqrt N\log q_0/36$ | hypotheses of Theorem 4 (Lemma 5) | `eventually_theorem4_hyps` |
+| C10 | $N\gt (\log q_0)^5$, $N\gt (\lambda(L)\log\varphi(L))^5$, $\lvert B\rvert\le\sqrt N\log q_0/36$ | hypotheses of Theorem 4 (Lemma 5) | `eventually_theorem4_hyps` |
 | C6 | $\log\Phi\le5y$ | Lemma 5 | `eventually_logΦ_le` |
 | C1 | $4\tau\lambda(L)\le1$ | case $k=0$ of hypothesis (4) | `eventually_threshold` |
 | C2 | $\tau\lambda(L)/2\pi\le1/V$ | case $k\ne0$ of (4): rescaling | `eventually_threshold` |
 | C3 | $4A\lambda(L)\log\Phi/2\pi\le W$ | case $k\ne0$ of (4): rescaling | `window_scale` |
-| C5 | $A\ge e$ | $A>1$ in Theorem 4, and $e^{1/A}\le1+2/A$ | `eventually_one_le_logA` |
+| C5 | $A\ge e$ | $A\gt 1$ in Theorem 4, and $e^{1/A}\le1+2/A$ | `eventually_one_le_logA` |
 | C11 | $2^{N-C'(\sqrt{N_+}+\log\Phi)}\ge e^{e^{u}/3}$ | final count (p. 25) | `eventually_final_count` |
 
 **Hypothesis (4) of Theorem 4.** This is a slight reorganization of Lemma 5. Fix $\omega$ with
-$\frac{2}{\lambda(L)\log q_0}<|\omega|<4A\log\Phi$ and $\alpha$ with $|\alpha|\ge2\pi/\lambda(L)$. Suppose a
-prime $q$ satisfies $|\omega\log q-k\alpha|<\tau$.
+$\frac{2}{\lambda(L)\log q_0}\lt |\omega|\lt 4A\log\Phi$ and $\alpha$ with $|\alpha|\ge2\pi/\lambda(L)$. Suppose a
+prime $q$ satisfies $|\omega\log q-k\alpha|\lt \tau$.
 
 * **$k=0$ is impossible.** $|\omega\log q|\ge1/\lambda(L)$ because $q^2\ge q_0$, and
   $\tau\le1/(4\lambda(L))$ by C1.
-* **$k\ne0$.** Put $\omega'=\omega/\alpha$. Then $|\omega'|<4A\lambda(L)\log\Phi/2\pi\le W$ by C3, and
-  $|\omega'\log q-k|<\tau\lambda(L)/2\pi\le1/V$ by C2. Since $k_0\notin U_j$, at most one prime of
+* **$k\ne0$.** Put $\omega'=\omega/\alpha$. Then $|\omega'|\lt 4A\lambda(L)\log\Phi/2\pi\le W$ by C3, and
+  $|\omega'\log q-k|\lt \tau\lambda(L)/2\pi\le1/V$ by C2. Since $k_0\notin U_j$, at most one prime of
   each pair satisfies this for the given $\omega'$.
 
 So at most half of the primes satisfy (4).
@@ -149,7 +149,7 @@ $u\le L_2(z)\le u+\log(Ky^2+1)$.
   $c\log z/(L_2L_3)^2\le e^{u}/3$ with $c=\eta^2/(48K)$.
 * **Interval.** $e^{1/A}\le1+2/A$. Then
   $\log(2/A)+\tfrac12L_2(z)\le\log2+R(y)+\tfrac12\log(Ky^2+1)\le u^\kappa\le L_2(z)^\kappa$.
-  The middle inequality holds for large $y$ precisely because $\kappa>1-E$, so that
+  The middle inequality holds for large $y$ precisely because $\kappa\gt 1-E$, so that
   $y^{1-E}=o\big((y/\log y)^\kappa\big)$. Hence $2/A\le e^{L_2(z)^\kappa}/\sqrt{\log z}$.
 * **Covering.** $Z_-(y+1)\le Z_+(y)$ for all large integers $y$. So every large $x$ lies in some
   window, and Theorem 1\* follows (Lean: `window_bounds`, `improved_theorem`). $\blacksquare$
@@ -172,7 +172,7 @@ $u\le L_2(z)\le u+\log(Ky^2+1)$.
 |---|---|
 | `CarmichaelBounds/Korselt.lean` | Korselt's criterion (sufficiency), and Larsen's product construction: primes $dk_0+1$ with $d\mid L$, $\gcd(k_0,L)=1$ and product $\equiv1\pmod L$ give a Carmichael number (`larsen_product_isCarmichael`) |
 | `CarmichaelBounds/ErrorTerm.lean` | Theorem 3′ bookkeeping: `error_term_le`, `error_term_small`, `paper_condition_implies_new`, `upsilon_admissible` |
-| `CarmichaelBounds/Asymptotics.lean` | `key_asymp`: $C_0+C_1\log y+C_2y^{1-E}\le(\eta y/2\log y)^\rho$ eventually, for $\rho>1-E$ |
+| `CarmichaelBounds/Asymptotics.lean` | `key_asymp`: $C_0+C_1\log y+C_2y^{1-E}\le(\eta y/2\log y)^\rho$ eventually, for $\rho\gt 1-E$ |
 | `CarmichaelBounds/Parameters.lean` | the new $V,W,A,\Upsilon$ and constraints C1–C11 |
 | `CarmichaelBounds/MainTheorem.lean` | eliminating $y$, covering, `improved_theorem`, comparison with Theorem 1 and strictness |
 

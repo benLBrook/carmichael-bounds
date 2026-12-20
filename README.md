@@ -10,12 +10,12 @@ stronger bounds. It has not been peer reviewed, and comments and corrections are
 
 ## Summary
 
-Larsen proved that for every fixed $\delta > 0$ and all sufficiently large $x$ there are at least
+Larsen proved that for every fixed $\delta \gt 0$ and all sufficiently large $x$ there are at least
 $\exp\big(\log x/(\log\log x)^{2+\delta}\big)$ Carmichael numbers in
 $\big[x,\ x + x/(\log x)^{1/(2+\delta)}\big]$. The note argues that his method, with the parameters
 chosen differently, should also give the following.
 
-**Theorem 1\* (proposed).** Fix $\kappa$ with $1 - E < \kappa < 1$. There is a constant $c > 0$
+**Theorem 1\* (proposed).** Fix $\kappa$ with $1 - E \lt \kappa \lt 1$. There is a constant $c \gt 0$
 such that for all sufficiently large $x$ there are at least
 
 ```math
@@ -30,7 +30,7 @@ Carmichael numbers in
 
 Here $E$ is the exponent in the Alford–Granville–Pomerance estimate for shifted primes: a positive
 proportion of the primes $p \le x$ have every prime factor of $p - 1$ at most $x^{1-E}$. Baker and
-Harman's version of that estimate allows any $\kappa > 0.2961$. The constant is
+Harman's version of that estimate allows any $\kappa \gt 0.2961$. The constant is
 $c = \eta^2/(48K)$, with $\eta$ and $K$ defined in [NOTE.md](NOTE.md).
 
 | | Theorem 1 (Larsen) | Theorem 1\* (proposed) |
@@ -38,7 +38,7 @@ $c = \eta^2/(48K)$, with $\eta$ and $K$ defined in [NOTE.md](NOTE.md).
 | interval length | $x/(\log x)^{1/2-\delta/(4+2\delta)}$ | $x/(\log x)^{1/2-\varepsilon(x)}$, where $\varepsilon(x) = (\log\log x)^{\kappa-1} \to 0$ |
 | number of Carmichael numbers | $\exp\big(\log x/(\log\log x)^{2+\delta}\big)$ | $\exp\big(c\log x/(\log\log x\cdot\log\log\log x)^{2}\big)$ |
 
-Theorem 1\* would imply Theorem 1 for every $\delta > 0$ (this implication is checked in Lean), with
+Theorem 1\* would imply Theorem 1 for every $\delta \gt 0$ (this implication is checked in Lean), with
 a modest gain in both respects: the exponent of $\log x$ in the interval length tends to $1/2$, and
 the exponent $2+\delta$ in the count becomes $2$, at the cost of a factor $(\log\log\log x)^2$. Both
 statements are asymptotic; no explicit $x_0$ is computed.
@@ -136,6 +136,12 @@ The suite needs Python 3.9 or later and takes a few minutes. Its seven tests che
 
 GitHub Actions runs the build and the tests on every push and pull request
 (`.github/workflows/ci.yml`).
+
+## Acknowledgements
+
+The note, the Lean code and the tests were prepared with substantial help from Claude, an AI
+assistant made by Anthropic. The construction and all of the analytic input are Larsen's; any
+errors in adapting them are mine.
 
 ## References
 
